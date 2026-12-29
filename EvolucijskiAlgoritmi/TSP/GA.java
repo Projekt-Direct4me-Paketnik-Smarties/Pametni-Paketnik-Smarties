@@ -4,6 +4,7 @@ import Utility.RandomUtils;
 import problems.TSP;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class GA {
 
@@ -25,20 +26,23 @@ public class GA {
         offspring = new ArrayList<>();
         TSP.Tour best = null;
 
-        for (int i = 0; i < popSize; i++) {
+        for (int i = 0; i < popSize && problem.getNumberOfEvaluations() < problem.getMaxEvaluations(); i++) {
             TSP.Tour newTour = problem.generateTour();
             problem.evaluate(newTour);
             population.add(newTour);
-            //TODO shrani najboljšega (best)
+            if (best == null || newTour.getDistance() < best.getDistance()) {
+                best = newTour.clone();
+            }
         }
 
         while (problem.getNumberOfEvaluations() < problem.getMaxEvaluations()) {
-
-            //elitizem - poišči najboljšega in ga dodaj v offspring in obvezno uporabi clone()
+            if (population.size() < 2) {
+                break;
+            }
+            offspring.add(best.clone());
             while (offspring.size() < popSize) {
-                TSP.Tour parent1 = tournamentSelection();
-                TSP.Tour parent2 = tournamentSelection();
-                //TODO preveri, da starša nista enaka
+                TSP.Tour parent1 = tournamentSelection(null);
+                TSP.Tour parent2 = tournamentSelection(parent1);
 
                 if (RandomUtils.nextDouble() < cr) {
                     TSP.Tour[] children = pmx(parent1, parent2);
@@ -52,14 +56,23 @@ public class GA {
                 }
             }
 
-            for (TSP.Tour off : offspring) {
+            for (int index = 1; index < offspring.size(); index++) {
+                TSP.Tour off = offspring.get(index);
                 if (RandomUtils.nextDouble() < pm) {
                     swapMutation(off);
                 }
             }
 
-            //TODO ovrednoti populacijo in shrani najboljšega (best)
-            //implementacijo lahko naredimo bolj učinkovito tako, da overdnotimo samo tiste, ki so se spremenili (mutirani in križani potomci)
+            for (int index = 1; index < offspring.size(); index++) {
+                if (problem.getNumberOfEvaluations() >= problem.getMaxEvaluations()) {
+                    break;
+                }
+                TSP.Tour off = offspring.get(index);
+                problem.evaluate(off);
+                if (off.getDistance() < best.getDistance()) {
+                    best = off.clone();
+                }
+            }
 
             population = new ArrayList<>(offspring);
             offspring.clear();
@@ -68,16 +81,101 @@ public class GA {
     }
 
     private void swapMutation(TSP.Tour off) {
-        //izvedi mutacijo
+        int length = off.getPath().length;
+        if (length < 2) {
+            return;
+        }
+        int first = RandomUtils.nextInt(length);
+        int second = RandomUtils.nextInt(length - 1);
+        if (second >= first) {
+            second++;
+        }
+
+        TSP.City firstCity = off.getPath()[first];
+        off.setCity(first, off.getPath()[second]);
+        off.setCity(second, firstCity);
     }
 
     private TSP.Tour[] pmx(TSP.Tour parent1, TSP.Tour parent2) {
-        //izvedi pmx križanje, da ustvariš dva potomca
-        return null;
+        TSP.City[] firstParent = parent1.getPath();
+        TSP.City[] secondParent = parent2.getPath();
+        int length = firstParent.length;
+        if (length < 2) {
+            return new TSP.Tour[]{parent1.clone(), parent2.clone()};
+        }
+        int firstCut = RandomUtils.nextInt(length);
+        int secondCut = RandomUtils.nextInt(length - 1);
+        if (secondCut >= firstCut) {
+            secondCut++;
+        }
+        int left = Math.min(firstCut, secondCut);
+        int right = Math.max(firstCut, secondCut);
+
+        TSP.City[] firstChild = createPmxChild(firstParent, secondParent, left, right);
+        TSP.City[] secondChild = createPmxChild(secondParent, firstParent, left, right);
+        TSP.Tour child1 = parent1.clone();
+        TSP.Tour child2 = parent2.clone();
+        child1.setPath(firstChild);
+        child1.setDistance(Double.MAX_VALUE);
+        child2.setPath(secondChild);
+        child2.setDistance(Double.MAX_VALUE);
+        return new TSP.Tour[]{child1, child2};
     }
 
-    private TSP.Tour tournamentSelection() {
-        // naključno izberi dva RAZLIČNA posameznika in vrni boljšega
-        return null;
+    private TSP.Tour tournamentSelection(TSP.Tour excluded) {
+        List<TSP.Tour> candidates = new ArrayList<>();
+        for (TSP.Tour tour : population) {
+            if (tour != excluded) {
+                candidates.add(tour);
+            }
+        }
+        int first = RandomUtils.nextInt(candidates.size());
+        if (candidates.size() == 1) {
+            return candidates.get(first);
+        }
+        int second = RandomUtils.nextInt(candidates.size() - 1);
+        if (second >= first) {
+            second++;
+        }
+        TSP.Tour candidate1 = candidates.get(first);
+        TSP.Tour candidate2 = candidates.get(second);
+        return candidate1.getDistance() <= candidate2.getDistance() ? candidate1 : candidate2;
+    }
+
+    private TSP.City[] createPmxChild(TSP.City[] segmentParent, TSP.City[] fillParent,
+                                      int left, int right) {
+        TSP.City[] child = new TSP.City[segmentParent.length];
+        for (int index = left; index <= right; index++) {
+            child[index] = segmentParent[index];
+        }
+
+        for (int index = left; index <= right; index++) {
+            TSP.City city = fillParent[index];
+            int positionInSegment = indexOf(segmentParent, city);
+            if (positionInSegment >= left && positionInSegment <= right) {
+                continue;
+            }
+            int position = index;
+            while (child[position] != null) {
+                position = indexOf(fillParent, segmentParent[position]);
+            }
+            child[position] = city;
+        }
+
+        for (int index = 0; index < child.length; index++) {
+            if (child[index] == null) {
+                child[index] = fillParent[index];
+            }
+        }
+        return child;
+    }
+
+    private int indexOf(TSP.City[] cities, TSP.City city) {
+        for (int index = 0; index < cities.length; index++) {
+            if (cities[index] == city) {
+                return index;
+            }
+        }
+        return -1;
     }
 }
