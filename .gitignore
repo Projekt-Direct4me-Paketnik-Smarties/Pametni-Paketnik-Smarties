@@ -1,5 +1,2 @@
-# Ignore phone app directory
-PHONE_APP/
-
 # Compiled Java files
 out/
