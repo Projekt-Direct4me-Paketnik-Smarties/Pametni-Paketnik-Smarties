@@ -2,9 +2,12 @@
 Zagon:  python geo_tsp.py          -> koordinate.csv
         python geo_tsp.py matrika  -> direct4me_razdalja.tsp (metri), direct4me_cas.tsp (sekunde)
 """
-import csv, json, os, re, sys, time
+import csv, json, re, sys, time
+from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+
+BASE_DIR = Path(__file__).resolve().parent
 
 def get(url):
     req = Request(url, headers={"User-Agent": "studentski-tsp-projekt/1.0"})
@@ -35,13 +38,14 @@ def geocode(mesto, naslov):
 
 def koordinate():
     done = {}
-    if os.path.exists("koordinate.csv"):
-        with open("koordinate.csv", encoding="utf-8") as f:
+    coordinate_file = BASE_DIR / "koordinate.csv"
+    if coordinate_file.exists():
+        with coordinate_file.open(encoding="utf-8") as f:
             done = {r["id"]: r for r in csv.DictReader(f)}
-    with open("paketniki.csv", encoding="utf-8") as f:
+    with (BASE_DIR / "paketniki.csv").open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     fields = list(rows[0]) + ["lat", "lon", "status", "najdeno"]
-    with open("koordinate.csv", "w", newline="", encoding="utf-8") as f:
+    with coordinate_file.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fields)
         w.writeheader()
         for row in rows:
@@ -55,13 +59,24 @@ def koordinate():
             print(row["id"], row["mesto"], row["naslov"], "->", row["status"])
 
 def matrika(blok=50):
-    with open("koordinate.csv", encoding="utf-8") as f:
+    with (BASE_DIR / "koordinate.csv").open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    with open("paketniki.csv", encoding="utf-8") as f:
-        vseh = sum(1 for _ in csv.DictReader(f))
+    with (BASE_DIR / "paketniki.csv").open(encoding="utf-8") as f:
+        source_rows = list(csv.DictReader(f))
+    source_ids = [r["id"] for r in source_rows]
+    coordinate_ids = [r["id"] for r in rows]
+    if coordinate_ids != source_ids or len(set(coordinate_ids)) != len(coordinate_ids):
+        sys.exit("Vrstni red ali ID-ji v koordinate.csv se ne ujemajo s paketniki.csv.")
     manjka = [r["id"] for r in rows if not r["lat"]]
-    if manjka or len(rows) != vseh:
+    if manjka:
         sys.exit(f"Koordinate niso popolne. Manjkajoči id-ji: {manjka}")
+    try:
+        for row in rows:
+            lat, lon = float(row["lat"]), float(row["lon"])
+            if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+                raise ValueError
+    except ValueError:
+        sys.exit("Koordinate vsebujejo neveljavno širino ali dolžino.")
     tocke = [f'{r["lon"]},{r["lat"]}' for r in rows]   # OSRM: najprej lon!
     n = len(tocke)
     M = {k: [[0] * n for _ in range(n)] for k in ("distances", "durations")}
@@ -86,7 +101,8 @@ def matrika(blok=50):
     shrani("direct4me_cas", M["durations"])
 
 def shrani(ime, D):
-    with open(ime + ".tsp", "w", encoding="utf-8") as f:
+    output = BASE_DIR.parent / "TSP" / (ime + ".tsp")
+    with output.open("w", encoding="utf-8") as f:
         f.write(f"NAME : {ime}\nTYPE : ATSP\nDIMENSION : {len(D)}\n"
                 "EDGE_WEIGHT_TYPE : EXPLICIT\nEDGE_WEIGHT_FORMAT : FULL_MATRIX\n"
                 "EDGE_WEIGHT_SECTION\n")

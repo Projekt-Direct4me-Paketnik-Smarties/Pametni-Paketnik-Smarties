@@ -9,9 +9,15 @@
   <component name="ChangeListManager">
     <list default="true" id="a6b23fb6-7209-4415-bfb0-09e373550c44" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/GeolocateScript/geo_tsp.py" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/GeolocateScript/geo_tsp.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/GA.java" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/GA.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/TSP.java" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/TSP.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/TSPTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/TSPTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_a280.txt" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_a280.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_bays29.txt" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_bays29.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_dca1389.txt" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_dca1389.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_eil101.txt" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_eil101.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_pr1002.txt" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_pr1002.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,23 +37,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.3113930755066443" />
-      <entry key="MS500" value="4.209515900742805" />
-      <entry key="S2" value="12.873664911349177" />
-      <entry key="S5" value="21.514426982705363" />
-      <entry key="S10" value="27.226556206501098" />
-      <entry key="S30" value="32.62774875591508" />
-      <entry key="S60" value="34.24929752646846" />
-      <entry key="M2" value="35.10777221005621" />
-      <entry key="M5" value="35.684222096858065" />
-      <entry key="M10" value="38.633466738683985" />
-      <entry key="M15" value="47.51550226376247" />
-      <entry key="M30" value="86.29704001487741" />
-      <entry key="H1" value="143.48968520317354" />
-      <entry key="H2" value="194.42966822667975" />
-      <entry key="H4" value="228.79219142255343" />
-      <entry key="D1" value="263.34546678051385" />
-      <entry key="W1" value="269.8902216827692" />
+      <entry key="MS100" value="1.7061833299250766" />
+      <entry key="MS500" value="3.679596534543346" />
+      <entry key="S2" value="11.35691510803525" />
+      <entry key="S5" value="26.17562460127975" />
+      <entry key="S10" value="46.9672120491466" />
+      <entry key="S30" value="85.40158583728838" />
+      <entry key="S60" value="103.49789058872469" />
+      <entry key="M2" value="125.0878820265526" />
+      <entry key="M5" value="177.4557046048356" />
+      <entry key="M10" value="223.6488613045647" />
+      <entry key="M15" value="259.5937969370843" />
+      <entry key="M30" value="370.26222359566447" />
+      <entry key="H1" value="540.8533899333695" />
+      <entry key="H2" value="714.2049638785396" />
+      <entry key="H4" value="843.9378342449284" />
+      <entry key="D1" value="985.2112403970137" />
+      <entry key="W1" value="1013.2123822032316" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -69,23 +75,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.2776773467353053" />
-      <entry key="MS500" value="4.184878457810544" />
-      <entry key="S2" value="12.852695772631924" />
-      <entry key="S5" value="21.500185307297205" />
-      <entry key="S10" value="27.217511242355112" />
-      <entry key="S30" value="32.6241287967676" />
-      <entry key="S60" value="34.24739683919435" />
-      <entry key="M2" value="35.10679786364952" />
-      <entry key="M5" value="35.683825884533164" />
-      <entry key="M10" value="38.633250980994134" />
-      <entry key="M15" value="47.51532250108345" />
-      <entry key="M30" value="86.29687092246357" />
-      <entry key="H1" value="143.4895418218804" />
-      <entry key="H2" value="194.42957022639408" />
-      <entry key="H4" value="228.79213352925507" />
-      <entry key="D1" value="263.34545563915606" />
-      <entry key="W1" value="269.89022005073315" />
+      <entry key="MS100" value="1.655073555119846" />
+      <entry key="MS500" value="3.6574169412972397" />
+      <entry key="S2" value="11.340140586593638" />
+      <entry key="S5" value="26.160457163948475" />
+      <entry key="S10" value="46.95374827895943" />
+      <entry key="S30" value="85.3934282238786" />
+      <entry key="S60" value="103.4929369544155" />
+      <entry key="M2" value="125.08487404156995" />
+      <entry key="M5" value="177.45398165053274" />
+      <entry key="M10" value="223.64776867382284" />
+      <entry key="M15" value="259.59294395526075" />
+      <entry key="M30" value="370.2615961022149" />
+      <entry key="H1" value="540.8529158531587" />
+      <entry key="H2" value="714.2046437064489" />
+      <entry key="H4" value="843.9376427027935" />
+      <entry key="D1" value="985.2112027231074" />
+      <entry key="W1" value="1013.2123766578212" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -95,13 +101,13 @@
   <component name="ProjectSessionTemplates">
     <option name="panelTemplate">
       <template>
-        <option name="fusionEnabled" value="true" />
-        <option name="fusionTierId" value="balance" />
+        <option name="fusionEnabled" value="false" />
         <option name="modeId" value="Agent" />
         <option name="model">
           <model>
-            <option name="modelType" value="builtin_id" />
-            <option name="modelValue" value="fusion" />
+            <option name="modelProviderName" value="d16d7421-23ee-468b-8857-17108210ffd7" />
+            <option name="modelType" value="byok_id" />
+            <option name="modelValue" value="Qwen4" />
           </model>
         </option>
         <option name="targetType" value="BACKGROUND" />
@@ -114,21 +120,21 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "cf.first.check.clang-format": "false",
-    "cidr.known.project.marker": "true",
-    "git-widget-placeholder": "evolucijski__algoritmi",
-    "last_opened_file_path": "C:/Users/lanpo/Documents/SOLA/ProjektPaketnik/Pametni-Paketnik-Smarties",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "settings.editor.selected.configurable": "com.intellij.air.settings.localLaunch"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;evolucijski__algoritmi&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/lanpo/Documents/SOLA/ProjektPaketnik/Pametni-Paketnik-Smarties&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.air.settings.localLaunch&quot;
   }
-}]]></component>
+}</component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="a6b23fb6-7209-4415-bfb0-09e373550c44" name="Changes" comment="" />

@@ -14,6 +14,7 @@ public class GA {
 
     ArrayList<TSP.Tour> population;
     ArrayList<TSP.Tour> offspring;
+    int localSearchEvaluationLimit;
 
     public GA(int popSize, double cr, double pm) {
         this.popSize = popSize;
@@ -27,12 +28,19 @@ public class GA {
         TSP.Tour best = null;
 
         for (int i = 0; i < popSize && problem.getNumberOfEvaluations() < problem.getMaxEvaluations(); i++) {
-            TSP.Tour newTour = problem.generateTour();
+            TSP.Tour newTour = i == 0 ? problem.generateNearestNeighborTour() : problem.generateTour();
             problem.evaluate(newTour);
             population.add(newTour);
             if (best == null || newTour.getDistance() < best.getDistance()) {
                 best = newTour.clone();
             }
+        }
+
+        localSearchEvaluationLimit = Math.min(problem.getMaxEvaluations(),
+                Math.max(problem.getNumberOfEvaluations(), problem.getMaxEvaluations() / 10));
+        TSP.Tour locallyImproved = improveWithTwoOpt(problem, best);
+        if (locallyImproved.getDistance() < best.getDistance()) {
+            best = locallyImproved;
         }
 
         while (problem.getNumberOfEvaluations() < problem.getMaxEvaluations()) {
@@ -70,7 +78,8 @@ public class GA {
                 TSP.Tour off = offspring.get(index);
                 problem.evaluate(off);
                 if (off.getDistance() < best.getDistance()) {
-                    best = off.clone();
+                    TSP.Tour improved = improveWithTwoOpt(problem, off);
+                    best = improved.getDistance() < best.getDistance() ? improved.clone() : off.clone();
                 }
             }
 
@@ -78,6 +87,49 @@ public class GA {
             offspring.clear();
         }
         return best;
+    }
+
+    private TSP.Tour improveWithTwoOpt(TSP problem, TSP.Tour original) {
+        if (original == null || original.getPath().length < 4) {
+            return original == null ? null : original.clone();
+        }
+
+        TSP.Tour tour = original.clone();
+        double tourDistance = tour.getDistance();
+
+        int length = tour.getPath().length;
+        int maxPasses = 3;
+        for (int pass = 0; pass < maxPasses; pass++) {
+            boolean improved = false;
+            for (int left = 0; left < length - 2 && !improved; left++) {
+                for (int right = left + 2; right < length; right++) {
+                    if (problem.getNumberOfEvaluations() >= localSearchEvaluationLimit
+                            || problem.getNumberOfEvaluations() >= problem.getMaxEvaluations()) {
+                        return tour;
+                    }
+                    TSP.City[] reversed = tour.getPath().clone();
+                    for (int index = left; index <= (left + right) / 2; index++) {
+                        TSP.City city = reversed[index];
+                        reversed[index] = reversed[left + right - index];
+                        reversed[left + right - index] = city;
+                    }
+
+                    TSP.Tour candidate = tour.clone();
+                    candidate.setPath(reversed);
+                    problem.evaluate(candidate);
+                    if (candidate.getDistance() + 1e-9 < tourDistance) {
+                        tour = candidate;
+                        tourDistance = candidate.getDistance();
+                        improved = true;
+                        break;
+                    }
+                }
+            }
+            if (!improved) {
+                break;
+            }
+        }
+        return tour;
     }
 
     private void swapMutation(TSP.Tour off) {
