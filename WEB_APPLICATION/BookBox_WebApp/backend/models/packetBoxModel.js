@@ -3,6 +3,7 @@ var Schema   = mongoose.Schema;
 
 var packetBoxSchema = new Schema({
 	'name' : String,
+	'address' : String,
 	'location': {
 		type: {
 		type: String,
@@ -14,7 +15,8 @@ var packetBoxSchema = new Schema({
 		default: undefined
 		}
 	},
-	'books': [{ type: Schema.Types.ObjectId, ref: 'book' }]
+	'books': [{ type: Schema.Types.ObjectId, ref: 'book' }],
+	'packetBoxId':String
 });
 
 packetBoxSchema.index({ location: '2dsphere' });

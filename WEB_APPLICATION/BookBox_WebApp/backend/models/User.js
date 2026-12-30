@@ -19,12 +19,17 @@ var userSchema = new Schema({
             type: String,
             required: true,
         },
+		'isAdmin': {
+			type: Boolean,
+			default: false,
+		},
     },
     { timestamps: true }
 );
 
 userSchema.pre('save', function(next){
 	var user = this;
+    if (!user.isModified('password')) return next();
 	bcrypt.hash(user.password, 10, function(err, hash){
 		if(err){
 			return next(err);

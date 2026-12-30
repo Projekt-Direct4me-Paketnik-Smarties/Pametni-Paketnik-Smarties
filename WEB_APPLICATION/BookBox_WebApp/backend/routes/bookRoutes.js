@@ -5,26 +5,29 @@ var multer = require('multer');
 var upload = multer({dest: 'public/images/'});
 
 function requiresAuth(req, res, next){
-    if(req.session && req.session.userId){ //here put it that it equals to admin or smth, so only admin can make books
-        console.log("user authorized")
+    if(req.session && req.session.userId && req.session.isAdmin === true){ 
+        console.log("admin authorized")
         return next();
     } else{
-        var err = new Error("You must be logged in to view this page");
-        err.status = 401;
-        console.log("user NOT authorized")
+        var err = new Error("Admin privileges required.");
+        err.status = 403;
+        console.log("admin NOT authorized")
         return next(err);
     }
 }
 
 
+var tokenAuth = require('../middleware/tokenAuth');
 
 router.get('/', bookController.list);
+router.get('/myBook', tokenAuth, bookController.myBooks);
 router.get('/:id', bookController.show);
 
-router.post('/',requiresAuth,upload.single('image'), bookController.create);
+router.post('/', tokenAuth, upload.single('image'), bookController.create);
+router.post('/:id/request-return', tokenAuth, bookController.requestReturn);
 
-router.put('/:id',requiresAuth,upload.single('image'), bookController.update);
+router.put('/:id', tokenAuth, upload.single('image'), bookController.update);
 
-router.delete('/:id',requiresAuth, bookController.remove);
+router.delete('/:id', tokenAuth, bookController.remove);
 
 module.exports = router;
