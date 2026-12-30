@@ -9,15 +9,42 @@
   <component name="ChangeListManager">
     <list default="true" id="a6b23fb6-7209-4415-bfb0-09e373550c44" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/GeolocateScript/geo_tsp.py" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/GeolocateScript/geo_tsp.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/GA.java" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/GA.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/TSP.java" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/TSP.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/TSPTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/TSPTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_a280.txt" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_a280.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_bays29.txt" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_bays29.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_dca1389.txt" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_dca1389.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_eil101.txt" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_eil101.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_pr1002.txt" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_pr1002.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/TourVisualizer.java" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/TourVisualizer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/out/TSPTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/out/Utility/RandomUtils.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/out/a280.tsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/out/algorithms/GA.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/out/bays29.tsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/out/dca1389.tsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/out/direct4me_cas.tsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/out/direct4me_razdalja.tsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/out/eil101.tsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/out/pr1002.tsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/out/problems/TSP$City.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/out/problems/TSP$DistanceType.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/out/problems/TSP$Tour.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/out/problems/TSP.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_a280.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_a280_best.tour" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_bays29.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_bays29_best.tour" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_dca1389.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_dca1389_best.tour" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_direct4me_cas_runs30_p100_cr0p8_pm0p1_fes126000.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_direct4me_cas_runs30_p100_cr0p8_pm0p1_fes126000_best.tour" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_direct4me_cas_runs30_p150_cr0p9_pm0p05_fes126000.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_direct4me_cas_runs30_p150_cr0p9_pm0p05_fes126000_best.tour" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_direct4me_razdalja_runs30_p100_cr0p8_pm0p1_fes126000.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_direct4me_razdalja_runs30_p100_cr0p8_pm0p1_fes126000_best.tour" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_direct4me_razdalja_runs30_p150_cr0p9_pm0p05_fes126000.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_direct4me_razdalja_runs30_p150_cr0p9_pm0p05_fes126000_best.tour" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_eil101.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_eil101_best.tour" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_pr1002.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/results/Smarties_pr1002_best.tour" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,25 +62,29 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="KmpPackageLockUpdaterData"><![CDATA[{
+  "jsModulesKotlinGradlePluginVersion": {},
+  "wasmModulesKotlinGradlePluginVersion": {}
+}]]></component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.7061833299250766" />
-      <entry key="MS500" value="3.679596534543346" />
-      <entry key="S2" value="11.35691510803525" />
-      <entry key="S5" value="26.17562460127975" />
-      <entry key="S10" value="46.9672120491466" />
-      <entry key="S30" value="85.40158583728838" />
-      <entry key="S60" value="103.49789058872469" />
-      <entry key="M2" value="125.0878820265526" />
-      <entry key="M5" value="177.4557046048356" />
-      <entry key="M10" value="223.6488613045647" />
-      <entry key="M15" value="259.5937969370843" />
-      <entry key="M30" value="370.26222359566447" />
-      <entry key="H1" value="540.8533899333695" />
-      <entry key="H2" value="714.2049638785396" />
-      <entry key="H4" value="843.9378342449284" />
-      <entry key="D1" value="985.2112403970137" />
-      <entry key="W1" value="1013.2123822032316" />
+      <entry key="MS100" value="1.4839362414108175" />
+      <entry key="MS500" value="4.04239369947238" />
+      <entry key="S2" value="13.127787677846944" />
+      <entry key="S5" value="29.07945952894683" />
+      <entry key="S10" value="51.11089599266414" />
+      <entry key="S30" value="93.40911271335075" />
+      <entry key="S60" value="113.85573506438433" />
+      <entry key="M2" value="136.89281455720806" />
+      <entry key="M5" value="190.22325379691017" />
+      <entry key="M10" value="236.87695678314597" />
+      <entry key="M15" value="272.9986335642067" />
+      <entry key="M30" value="383.8408306071193" />
+      <entry key="H1" value="554.5473102405774" />
+      <entry key="H2" value="728.003462396632" />
+      <entry key="H4" value="857.8189493282526" />
+      <entry key="D1" value="999.1881349553843" />
+      <entry key="W1" value="1027.2089882316382" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -75,23 +106,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.655073555119846" />
-      <entry key="MS500" value="3.6574169412972397" />
-      <entry key="S2" value="11.340140586593638" />
-      <entry key="S5" value="26.160457163948475" />
-      <entry key="S10" value="46.95374827895943" />
-      <entry key="S30" value="85.3934282238786" />
-      <entry key="S60" value="103.4929369544155" />
-      <entry key="M2" value="125.08487404156995" />
-      <entry key="M5" value="177.45398165053274" />
-      <entry key="M10" value="223.64776867382284" />
-      <entry key="M15" value="259.59294395526075" />
-      <entry key="M30" value="370.2615961022149" />
-      <entry key="H1" value="540.8529158531587" />
-      <entry key="H2" value="714.2046437064489" />
-      <entry key="H4" value="843.9376427027935" />
-      <entry key="D1" value="985.2112027231074" />
-      <entry key="W1" value="1013.2123766578212" />
+      <entry key="MS100" value="1.412630327904342" />
+      <entry key="MS500" value="4.004557571105013" />
+      <entry key="S2" value="13.096176647141878" />
+      <entry key="S5" value="29.0550707475281" />
+      <entry key="S10" value="51.09183420482659" />
+      <entry key="S30" value="93.39856330366862" />
+      <entry key="S60" value="113.84945254238238" />
+      <entry key="M2" value="136.88910235177784" />
+      <entry key="M5" value="190.22123869686968" />
+      <entry key="M10" value="236.8757156489892" />
+      <entry key="M15" value="272.9976809728289" />
+      <entry key="M30" value="383.8401530207416" />
+      <entry key="H1" value="554.5468110190802" />
+      <entry key="H2" value="728.0031296086099" />
+      <entry key="H4" value="857.8187514596073" />
+      <entry key="D1" value="999.188096223396" />
+      <entry key="W1" value="1027.208982534964" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -101,7 +132,6 @@
   <component name="ProjectSessionTemplates">
     <option name="panelTemplate">
       <template>
-        <option name="fusionEnabled" value="false" />
         <option name="modeId" value="Agent" />
         <option name="model">
           <model>
@@ -110,8 +140,7 @@
             <option name="modelValue" value="Qwen4" />
           </model>
         </option>
-        <option name="targetType" value="BACKGROUND" />
-        <option name="worktreeMode" value="WORKSPACE" />
+        <option name="targetType" value="LOCAL" />
       </template>
     </option>
     <option name="version" value="1" />
@@ -120,21 +149,36 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;evolucijski__algoritmi&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/lanpo/Documents/SOLA/ProjektPaketnik/Pametni-Paketnik-Smarties&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.air.settings.localLaunch&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "CidrDebugProfileConversion": "true",
+    "CidrDebugProfileConversion262": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "git-widget-placeholder": "evolucijski__algoritmi",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/lanpo/Documents/SOLA/ProjektPaketnik/Pametni-Paketnik-Smarties",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "com.intellij.air.settings.localLaunch"
   }
-}</component>
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
+      </set>
+    </attachedChunks>
+  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="a6b23fb6-7209-4415-bfb0-09e373550c44" name="Changes" comment="" />
@@ -144,5 +188,8 @@
       <updated>1778672592415</updated>
     </task>
     <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
   </component>
 </project>

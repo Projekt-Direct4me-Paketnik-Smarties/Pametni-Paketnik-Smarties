@@ -4,9 +4,17 @@ import Utility.RandomUtils;
 import problems.TSP;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.Arrays;
 
+/**
+ * Genetski algoritem za TSP: elitizem, turnirska selekcija, PMX in mutacija z zamenjavo (swap).
+ */
 public class GA {
+
+    /** Obvestilo ob vsakem izboljšanju najboljšega posameznika (uporablja ga sprotni izris). */
+    public interface BestListener {
+        void onNewBest(TSP.Tour best, int evaluations);
+    }
 
     int popSize;
     double cr; //crossover probability
@@ -14,43 +22,71 @@ public class GA {
 
     ArrayList<TSP.Tour> population;
     ArrayList<TSP.Tour> offspring;
-    int localSearchEvaluationLimit;
+
+    private TSP.Tour best;
+    private BestListener listener;
+    private volatile boolean stopped;
+    private boolean twoOpt; // privzeto izklopljeno: samo operatorji iz navodil naloge
 
     public GA(int popSize, double cr, double pm) {
+        if (popSize < 3) {
+            throw new IllegalArgumentException("Velikost populacije mora biti vsaj 3.");
+        }
+        if (!(cr >= 0 && cr <= 1 && pm >= 0 && pm <= 1) || cr + pm == 0) {
+            throw new IllegalArgumentException("Verjetnosti morata biti med 0 in 1 in ne obe 0.");
+        }
         this.popSize = popSize;
         this.cr = cr;
         this.pm = pm;
     }
 
+    public void setBestListener(BestListener listener) {
+        this.listener = listener;
+    }
+
+    /**
+     * Vklopi lokalno iskanje 2-opt (glej {@link #improveWithTwoOpt}).
+     * 2-opt NI med operatorji, ki jih zahtevajo navodila (elitizem, turnir, PMX, swap), zato je izklopljen
+     * in se pri testnih problemih (4.1) ne uporablja. Namenjen je realnemu problemu (4.3), kjer iščemo čim
+     * krajšo pot. O tem, ali ga obdržimo, se še odločimo.
+     */
+    public void setTwoOpt(boolean twoOpt) {
+        this.twoOpt = twoOpt;
+    }
+
+    /** Predčasno ustavi iskanje; execute() vrne do takrat najboljšo pot. */
+    public void stop() {
+        stopped = true;
+    }
+
     public TSP.Tour execute(TSP problem) {
         population = new ArrayList<>();
         offspring = new ArrayList<>();
-        TSP.Tour best = null;
+        best = null;
 
-        for (int i = 0; i < popSize && problem.getNumberOfEvaluations() < problem.getMaxEvaluations(); i++) {
-            TSP.Tour newTour = i == 0 ? problem.generateNearestNeighborTour() : problem.generateTour();
-            problem.evaluate(newTour);
+        for (int i = 0; i < popSize && hasBudget(problem); i++) {
+            TSP.Tour newTour = problem.generateTour();
+            evaluate(problem, newTour);
             population.add(newTour);
-            if (best == null || newTour.getDistance() < best.getDistance()) {
-                best = newTour.clone();
-            }
         }
 
-        localSearchEvaluationLimit = Math.min(problem.getMaxEvaluations(),
-                Math.max(problem.getNumberOfEvaluations(), problem.getMaxEvaluations() / 10));
-        TSP.Tour locallyImproved = improveWithTwoOpt(problem, best);
-        if (locallyImproved.getDistance() < best.getDistance()) {
-            best = locallyImproved;
-        }
-
-        while (problem.getNumberOfEvaluations() < problem.getMaxEvaluations()) {
-            if (population.size() < 2) {
-                break;
+        TSP.Tour locallyOptimal = null;
+        while (hasBudget(problem)) {
+            // vsakega novega najboljšega enkrat izboljšamo z 2-opt, preden postane elita
+            if (twoOpt && best != locallyOptimal) {
+                improveWithTwoOpt(problem, best.clone());
+                locallyOptimal = best;
             }
+
+            // elitizem: najboljši se nespremenjen prenese v naslednjo generacijo
             offspring.add(best.clone());
+
             while (offspring.size() < popSize) {
-                TSP.Tour parent1 = tournamentSelection(null);
-                TSP.Tour parent2 = tournamentSelection(parent1);
+                TSP.Tour parent1 = tournamentSelection();
+                TSP.Tour parent2 = tournamentSelection();
+                while (parent2 == parent1) {
+                    parent2 = tournamentSelection();
+                }
 
                 if (RandomUtils.nextDouble() < cr) {
                     TSP.Tour[] children = pmx(parent1, parent2);
@@ -64,22 +100,17 @@ public class GA {
                 }
             }
 
-            for (int index = 1; index < offspring.size(); index++) {
-                TSP.Tour off = offspring.get(index);
+            // indeks 0 je elita, zato je ne mutiramo
+            for (int i = 1; i < popSize; i++) {
                 if (RandomUtils.nextDouble() < pm) {
-                    swapMutation(off);
+                    swapMutation(offspring.get(i));
                 }
             }
 
-            for (int index = 1; index < offspring.size(); index++) {
-                if (problem.getNumberOfEvaluations() >= problem.getMaxEvaluations()) {
-                    break;
-                }
-                TSP.Tour off = offspring.get(index);
-                problem.evaluate(off);
-                if (off.getDistance() < best.getDistance()) {
-                    TSP.Tour improved = improveWithTwoOpt(problem, off);
-                    best = improved.getDistance() < best.getDistance() ? improved.clone() : off.clone();
+            // ovrednotimo samo spremenjene (križane in mutirane) potomce
+            for (int i = 1; i < popSize && hasBudget(problem); i++) {
+                if (!offspring.get(i).isEvaluated()) {
+                    evaluate(problem, offspring.get(i));
                 }
             }
 
@@ -89,145 +120,116 @@ public class GA {
         return best;
     }
 
-    private TSP.Tour improveWithTwoOpt(TSP problem, TSP.Tour original) {
-        if (original == null || original.getPath().length < 4) {
-            return original == null ? null : original.clone();
+    private boolean hasBudget(TSP problem) {
+        return !stopped && problem.getNumberOfEvaluations() < problem.getMaxEvaluations();
+    }
+
+    private void evaluate(TSP problem, TSP.Tour tour) {
+        problem.evaluate(tour);
+        if (best == null || tour.getDistance() < best.getDistance()) {
+            best = tour.clone();
+            if (listener != null) {
+                listener.onNewBest(best, problem.getNumberOfEvaluations());
+            }
         }
+    }
 
-        TSP.Tour tour = original.clone();
-        double tourDistance = tour.getDistance();
-
-        int length = tour.getPath().length;
-        int maxPasses = 3;
-        for (int pass = 0; pass < maxPasses; pass++) {
-            boolean improved = false;
-            for (int left = 0; left < length - 2 && !improved; left++) {
-                for (int right = left + 2; right < length; right++) {
-                    if (problem.getNumberOfEvaluations() >= localSearchEvaluationLimit
-                            || problem.getNumberOfEvaluations() >= problem.getMaxEvaluations()) {
-                        return tour;
+    /**
+     * Lokalno iskanje 2-opt: obrne odsek poti [left, right] in spremembo obdrži le, če je pot krajša.
+     * S tem zamenja dve povezavi, kar odpravi križanja, ki jih swap mutacija le redko odstrani.
+     * Ponavlja, dokler obstaja izboljšava. Vsak poskus je polno ovrednotenje in se šteje v maxFes;
+     * celotno pot računamo zato, ker so pri asimetrični matriki (ATSP) obrnjene povezave drugače dolge.
+     */
+    private void improveWithTwoOpt(TSP problem, TSP.Tour tour) {
+        TSP.City[] path = tour.getPath();
+        boolean improved = true;
+        while (improved) {
+            improved = false;
+            for (int left = 0; left < path.length - 1; left++) {
+                for (int right = left + 1; right < path.length; right++) {
+                    if (!hasBudget(problem)) {
+                        return;
                     }
-                    TSP.City[] reversed = tour.getPath().clone();
-                    for (int index = left; index <= (left + right) / 2; index++) {
-                        TSP.City city = reversed[index];
-                        reversed[index] = reversed[left + right - index];
-                        reversed[left + right - index] = city;
-                    }
-
-                    TSP.Tour candidate = tour.clone();
-                    candidate.setPath(reversed);
-                    problem.evaluate(candidate);
-                    if (candidate.getDistance() + 1e-9 < tourDistance) {
-                        tour = candidate;
-                        tourDistance = candidate.getDistance();
+                    double before = tour.getDistance();
+                    reverse(path, left, right);
+                    evaluate(problem, tour);
+                    if (tour.getDistance() < before) {
                         improved = true;
-                        break;
+                    } else {
+                        reverse(path, left, right);
+                        tour.setDistance(before);
                     }
                 }
             }
-            if (!improved) {
-                break;
-            }
         }
-        return tour;
+    }
+
+    private static void reverse(TSP.City[] path, int left, int right) {
+        for (; left < right; left++, right--) {
+            TSP.City city = path[left];
+            path[left] = path[right];
+            path[right] = city;
+        }
     }
 
     private void swapMutation(TSP.Tour off) {
         int length = off.getPath().length;
-        if (length < 2) {
-            return;
-        }
         int first = RandomUtils.nextInt(length);
-        int second = RandomUtils.nextInt(length - 1);
-        if (second >= first) {
-            second++;
+        int second = RandomUtils.nextInt(length);
+        while (second == first) {
+            second = RandomUtils.nextInt(length);
         }
-
-        TSP.City firstCity = off.getPath()[first];
+        TSP.City city = off.getPath()[first];
         off.setCity(first, off.getPath()[second]);
-        off.setCity(second, firstCity);
+        off.setCity(second, city);
     }
 
     private TSP.Tour[] pmx(TSP.Tour parent1, TSP.Tour parent2) {
-        TSP.City[] firstParent = parent1.getPath();
-        TSP.City[] secondParent = parent2.getPath();
-        int length = firstParent.length;
-        if (length < 2) {
-            return new TSP.Tour[]{parent1.clone(), parent2.clone()};
-        }
-        int firstCut = RandomUtils.nextInt(length);
-        int secondCut = RandomUtils.nextInt(length - 1);
-        if (secondCut >= firstCut) {
-            secondCut++;
-        }
-        int left = Math.min(firstCut, secondCut);
-        int right = Math.max(firstCut, secondCut);
-
-        TSP.City[] firstChild = createPmxChild(firstParent, secondParent, left, right);
-        TSP.City[] secondChild = createPmxChild(secondParent, firstParent, left, right);
-        TSP.Tour child1 = parent1.clone();
-        TSP.Tour child2 = parent2.clone();
-        child1.setPath(firstChild);
-        child1.setDistance(Double.MAX_VALUE);
-        child2.setPath(secondChild);
-        child2.setDistance(Double.MAX_VALUE);
-        return new TSP.Tour[]{child1, child2};
+        int length = parent1.getPath().length;
+        int a = RandomUtils.nextInt(length);
+        int b = RandomUtils.nextInt(length);
+        int left = Math.min(a, b);
+        int right = Math.max(a, b);
+        return new TSP.Tour[]{
+                pmxChild(parent1, parent2, left, right),
+                pmxChild(parent2, parent1, left, right)
+        };
     }
 
-    private TSP.Tour tournamentSelection(TSP.Tour excluded) {
-        List<TSP.Tour> candidates = new ArrayList<>();
-        for (TSP.Tour tour : population) {
-            if (tour != excluded) {
-                candidates.add(tour);
-            }
-        }
-        int first = RandomUtils.nextInt(candidates.size());
-        if (candidates.size() == 1) {
-            return candidates.get(first);
-        }
-        int second = RandomUtils.nextInt(candidates.size() - 1);
-        if (second >= first) {
-            second++;
-        }
-        TSP.Tour candidate1 = candidates.get(first);
-        TSP.Tour candidate2 = candidates.get(second);
-        return candidate1.getDistance() <= candidate2.getDistance() ? candidate1 : candidate2;
-    }
+    /** Odsek [left, right] pride iz segmentParent, ostalo iz fillParent; podvojena mesta razreši preslikava. */
+    private TSP.Tour pmxChild(TSP.Tour segmentParent, TSP.Tour fillParent, int left, int right) {
+        TSP.City[] segment = segmentParent.getPath();
+        TSP.City[] fill = fillParent.getPath();
 
-    private TSP.City[] createPmxChild(TSP.City[] segmentParent, TSP.City[] fillParent,
-                                      int left, int right) {
-        TSP.City[] child = new TSP.City[segmentParent.length];
-        for (int index = left; index <= right; index++) {
-            child[index] = segmentParent[index];
+        // positionInSegment[mesto] = položaj mesta v odseku ali -1 (path ne vsebuje začetnega mesta, zato +1)
+        int[] positionInSegment = new int[segment.length + 1];
+        Arrays.fill(positionInSegment, -1);
+        for (int i = left; i <= right; i++) {
+            positionInSegment[segment[i].index] = i;
         }
 
-        for (int index = left; index <= right; index++) {
-            TSP.City city = fillParent[index];
-            int positionInSegment = indexOf(segmentParent, city);
-            if (positionInSegment >= left && positionInSegment <= right) {
+        TSP.Tour child = segmentParent.clone();
+        for (int i = 0; i < segment.length; i++) {
+            if (i >= left && i <= right) {
                 continue;
             }
-            int position = index;
-            while (child[position] != null) {
-                position = indexOf(fillParent, segmentParent[position]);
+            TSP.City city = fill[i];
+            while (positionInSegment[city.index] >= 0) {
+                city = fill[positionInSegment[city.index]];
             }
-            child[position] = city;
-        }
-
-        for (int index = 0; index < child.length; index++) {
-            if (child[index] == null) {
-                child[index] = fillParent[index];
-            }
+            child.setCity(i, city);
         }
         return child;
     }
 
-    private int indexOf(TSP.City[] cities, TSP.City city) {
-        for (int index = 0; index < cities.length; index++) {
-            if (cities[index] == city) {
-                return index;
-            }
+    private TSP.Tour tournamentSelection() {
+        int first = RandomUtils.nextInt(population.size());
+        int second = RandomUtils.nextInt(population.size());
+        while (second == first) {
+            second = RandomUtils.nextInt(population.size());
         }
-        return -1;
+        TSP.Tour a = population.get(first);
+        TSP.Tour b = population.get(second);
+        return a.getDistance() <= b.getDistance() ? a : b;
     }
 }
