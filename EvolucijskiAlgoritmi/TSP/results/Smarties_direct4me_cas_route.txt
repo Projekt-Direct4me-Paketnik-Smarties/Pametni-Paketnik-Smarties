@@ -1,0 +1,128 @@
+Total: 134299.0 s
+0 Ajdovščina, Goriška cesta 24
+4 Borovnica, Molkov trg 12
+58 Ljubljana, Cesta dveh cesarjev 73
+56 Ljubljana, Tehnološki park 22a
+47 Ljubljana, Vodnikova cesta 235
+51 Ljubljana, Hrvaška ulica 8
+49 Ljubljana, Letališka cesta 12
+52 Ljubljana, Ob železnici 22
+44 Ljubljana, Zaloška cesta 57
+55 Ljubljana, Litijska cesta 140
+12 Dob, Krtina 144
+80 Moravče, Vegova ulica 1
+8 Celje, Krekov trg 9
+111 Šmarje pri Jelšah, Aškerčev trg 26
+109 Šentjur, Mestni trg 5a
+117 Velenje, Kidričeva cesta 2a
+81 Mozirje, Savinjska cesta 3
+18 Gornji Grad, Attemsov trg 8
+17 Gornji Grad, Podsmrečje 20
+27 Kamnik, Ljubljanska cesta 14 A
+31 Komenda, Glavarjeva cesta 39
+77 Mengeš, Trdinov trg 8 A
+60 Ljubljana - Črnuče, Dunajska cesta 361
+54 Ljubljana, Dunajska cesta 145
+45 Ljubljana, Dunajska cesta 141
+61 Ljubljana - Polje, Zadobrovška cesta 14
+100 Ribnica, Kolodvorska ulica 2
+30 Kočevje, Ljubljanska cesta 23
+19 Grosuplje, Partizanska cesta 7
+21 Ivančna Gorica, Ploščad Osvobodilne fronte 4
+115 Trebnje, Goliev trg 11
+79 Mirna, Cesta na Fužine 3
+89 Novo mesto, Novi trg 7
+88 Novo mesto, Ulica Slavka Gruma 7
+11 Črnomelj, Kolodvorska cesta 30 A
+78 Metlika, Naselje Borisa Kidriča 2
+108 Šentjernej, Prvomajska cesta 3
+25 Jesenice na Dolenjskem, Jesenice 9
+13 Dobova, Ulica bratov Gerjovičev 52
+7 Brežice, Ulica stare pravde 34
+38 Krško, Trg Matije Gubca 1
+102 Sevnica, Trg svobode 9
+120 Zagorje ob Savi, Cesta zmage 28
+113 Trbovlje, Trg revolucije 27
+114 Trbovlje, Trg Franca Fakina 4
+92 Polzela, Malteška cesta 38
+122 Žalec, Ulica heroja Staneta 1
+121 Zgornja Polskava, Mariborska ulica 26
+97 Rače, Ljubljanska cesta 14
+70 Maribor, Prvomajska ulica 35
+76 Maribor, Ulica heroja Šlandra 15
+65 Maribor, Dominkuševa ulica 4
+64 Malečnik, Malečnik 56
+39 Lenart v Slovenskih goricah, Partizanska cesta 3
+1 Benedikt, Čolnikov trg 9
+16 Gornja Radgona, Cesta na Stadion 1
+98 Radenci, Panonska cesta 5
+83 Murska Sobota, Ulica Štefana Kovača 43
+82 Murska Sobota, Trg Zmage 6
+91 Petrovci, Gornji Petrovci 40 E
+29 Kobilje, Kobilje 30
+40 Lendava/Lendva, Trg ljudske pravice 7
+9 Črenšovci, Ulica Prekmurske čete 14
+22 Ivanjkovci, Ivanjkovci 9 B
+90 Ormož, Poštna ulica 2
+15 Gorišnica, Gorišnica 79
+96 Ptuj, Mariborska Cesta 19
+28 Kidričevo, Kopališka ulica 2
+63 Makole, Makole 37
+105 Spodnji Duplek, Cesta k Dravi 5
+66 Maribor, Istrska ulica 49
+72 Maribor, Razlagova ulica 3
+75 Maribor, Tyrševa ulica 23
+14 Dravograd, Trg 4. julija 1
+95 Prevalje, Trg 32 A
+10 Črna na Koroškem, Center 16
+99 Ravne na Koroškem, Trg svobode 19
+104 Slovenj Gradec, Kidričeva ulica 3a
+84 Muta, Glavni trg 31
+101 Selnica ob Dravi, Slovenski trg 4
+5 Bresternica, Obrobna ulica 1
+26 Kamnica, Cesta v Rošpoh 18
+67 Maribor, Gosposvetska cesta 83
+68 Maribor, Gosposvetska cesta 84
+73 Maribor, Šarhova ulica 53
+74 Maribor, Šarhova ulica 59 A
+69 Maribor, Pohorska ulica 21a
+71 Maribor, Radvanjska cesta 63
+93 Postojna, Ulica 1. maja 2 A
+103 Sežana, Partizanska cesta 48 A
+32 Koper, Kolodvorska cesta 9
+23 Izola/Isola, Cankarjev drevored 1
+106 Šempeter pri Gorici, Vrtojbenska cesta 19 C
+86 Nova Gorica, Kidričeva ulica 19
+87 Nova Gorica, Industrijska cesta 9
+112 Tolmin, Trg maršala Tita 10
+20 Idrija, Vodnikova ulica 1
+124 Žiri, Trg svobode 1
+110 Škofja Loka, Kapucinski trg 14
+123 Železniki, Na Kresu 1
+3 Bohinjska Bistrica, Trg svobode 2 C
+2 Bled, Ljubljanska cesta 10
+125 Žirovnica, Žirovnica 4
+24 Jesenice, Cesta Cirila Tavčarja 8
+37 Kranjska Gora, Borovška cesta 92
+41 Lesce, Alpska cesta 37 B
+116 Tržič, Predilniška cesta 10
+85 Naklo, Glavna cesta 24
+34 Kranj, Škofjeloška cesta 17
+33 Kranj, Dražgoška ulica 8
+35 Kranj, Jezerska cesta 41
+36 Kranj, Ulica Lojzeta Hrovata 2
+94 Preddvor, Šiška 1
+107 Šenčur, Gasilska cesta 2 A
+50 Ljubljana, Tacenska cesta 94
+62 Ljubljana - Šentvid, Prušnikova ulica 2
+53 Ljubljana, Hranilniška ulica 1
+43 Ljubljana, Pražakova ulica 3
+48 Ljubljana, Resljeva cesta 14
+42 Ljubljana, Poljanski nasip 30
+46 Ljubljana, Riharjeva ulica 38
+59 Ljubljana, Cesta dveh cesarjev 71
+57 Ljubljana, Tržaška cesta 89
+6 Brezovica pri Ljubljani, Podpeška cesta 20
+118 Vrhnika, Poštna ulica 2
+119 Vrhnika, Tržaška cesta 32
+0 Ajdovščina, Goriška cesta 24

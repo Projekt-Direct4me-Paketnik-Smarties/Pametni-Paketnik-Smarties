@@ -5,20 +5,22 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a6b23fb6-7209-4415-bfb0-09e373550c44" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/PHONE_APP/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/PHONE_APP/app/src/main/java/com/example/myapplication/MainActivity.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/PHONE_APP/app/src/main/java/com/example/myapplication/ui/theme/Color.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/PHONE_APP/app/src/main/java/com/example/myapplication/ui/theme/Theme.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/PHONE_APP/app/src/main/java/com/example/myapplication/ui/theme/Type.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/PHONE_APP/app/src/main/res/values/themes.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/PHONE_APP/build.gradle.kts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/PHONE_APP/gradle.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/PHONE_APP/gradle/libs.versions.toml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/PHONE_APP/gradle/wrapper/gradle-wrapper.jar" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/PHONE_APP/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/PHONE_APP/gradlew" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/PHONE_APP/gradlew.bat" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/PHONE_APP/settings.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/GA.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/RandomUtils.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/TSP.iml" beforeDir="false" afterPath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/TSP.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/TSP.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/TSPTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/a280.tsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/bays29.tsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/dca1389.tsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/direct4me_cas.tsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/direct4me_razdalja.tsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/eil101.tsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP/pr1002.tsp" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,6 +33,10 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="KmpPackageLockUpdaterData"><![CDATA[{
+  "jsModulesKotlinGradlePluginVersion": {},
+  "wasmModulesKotlinGradlePluginVersion": {}
+}]]></component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6
 }</component>
@@ -39,19 +45,46 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;web__app&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/lanpo/Documents/SOLA/ProjektPaketnik/Pametni-Paketnik-Smarties&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.TourVisualizer.executor": "Run",
+    "CidrDebugProfileConversion": "true",
+    "CidrDebugProfileConversion262": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "git-widget-placeholder": "alternative",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/lanpo/Documents/SOLA/ProjektPaketnik/Pametni-Paketnik-Smarties",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
   }
-}</component>
+}]]></component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
+      </set>
+    </attachedChunks>
+  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="a6b23fb6-7209-4415-bfb0-09e373550c44" name="Changes" comment="" />
@@ -61,5 +94,8 @@
       <updated>1778672592415</updated>
     </task>
     <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
   </component>
 </project>

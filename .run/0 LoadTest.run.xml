@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="0 LoadTest" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="LoadTest" />
+    <module name="TSP" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/EvolucijskiAlgoritmi/TSP" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
