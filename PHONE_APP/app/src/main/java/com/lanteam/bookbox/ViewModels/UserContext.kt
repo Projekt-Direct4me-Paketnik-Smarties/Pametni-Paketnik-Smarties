@@ -2,6 +2,7 @@ package com.lanteam.bookbox.ViewModels
 
 import android.app.Application
 import android.content.Context
+import android.content.SharedPreferences
 import android.media.MediaPlayer
 import android.net.Uri
 import android.util.Base64
@@ -12,8 +13,6 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.application
 import androidx.lifecycle.viewModelScope
-import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKeys
 import com.lanteam.bookbox.AppScreen
 import com.lanteam.bookbox.model.Book
 import com.lanteam.bookbox.model.Borrow
@@ -46,8 +45,9 @@ enum class BoxAction { BORROW, RETURN, DONATE, REPOSSESS }
 
 //private val BASE_URL = "http://10.18.190.87:5000"
 //private val BASE_URL = "http://192.168.1.18:5000"
-private val BASE_URL = "http://192.168.1.88:5000"
+//private val BASE_URL = "http://192.168.1.88:5000"
 //private val BASE_URL = "http://192.168.0.14:5000"
+private val BASE_URL  ="http://192.168.1.13:5000"
 
 
 private val USER_ID_KEY = "userId"
@@ -115,34 +115,44 @@ class UserContext(application: Application) : AndroidViewModel(application) {
 
 
     init {
-        val prefs = getEncryptedPrefs()
-        prefs.getString(ACCESS_TOKEN_KEY, null)?.let {
+        val prefs = getSharedPrefs()
+
+        val token = prefs.getString(ACCESS_TOKEN_KEY, null)
+
+        if (!token.isNullOrEmpty()) {
             loggedIn = true
             userId = prefs.getString(USER_ID_KEY, "") ?: ""
+        } else {
+            loggedIn = false
+            userId = ""
         }
     }
 
-    private fun getEncryptedPrefs() = EncryptedSharedPreferences.create(
-        SECURE_PREFS_NAME,
-        MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC),
-        context,
-        EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-        EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-    )
-
-    fun saveUserData(accessToken: String, refreshToken: String, id: String? = null) {
-        getEncryptedPrefs().edit().apply {
+    private fun getSharedPrefs(): SharedPreferences {
+        return context.getSharedPreferences(
+            SECURE_PREFS_NAME,
+            Context.MODE_PRIVATE
+        )
+    }
+    fun saveUserData(
+        accessToken: String,
+        refreshToken: String,
+        id: String? = null
+    ) {
+        getSharedPrefs().edit().apply {
             putString(ACCESS_TOKEN_KEY, accessToken)
             putString(REFRESH_TOKEN_KEY, refreshToken)
+
             if (id != null) {
                 putString(USER_ID_KEY, id)
             }
+
             apply()
         }
     }
 
     fun clearTokens() {
-        getEncryptedPrefs().edit().apply {
+        getSharedPrefs().edit().apply {
             remove(ACCESS_TOKEN_KEY)
             remove(REFRESH_TOKEN_KEY)
             remove(USER_ID_KEY)
@@ -151,13 +161,12 @@ class UserContext(application: Application) : AndroidViewModel(application) {
     }
 
     fun getAccessToken(): String? {
-        return getEncryptedPrefs().getString(ACCESS_TOKEN_KEY, null)
+        return getSharedPrefs().getString(ACCESS_TOKEN_KEY, null)
     }
 
     fun getRefreshToken(): String? {
-        return getEncryptedPrefs().getString(REFRESH_TOKEN_KEY, null)
+        return getSharedPrefs().getString(REFRESH_TOKEN_KEY, null)
     }
-
 
     private suspend fun refreshAccessToken(): String? {
         val refreshToken = getRefreshToken() ?: return null

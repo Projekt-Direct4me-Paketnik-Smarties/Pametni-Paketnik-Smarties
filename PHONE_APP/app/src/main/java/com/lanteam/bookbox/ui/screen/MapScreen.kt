@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Button
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material3.MaterialTheme
@@ -32,7 +33,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun MapScreen(userContext: UserContext) {
+fun MapScreen(userContext: UserContext, onPlanRoute: () -> Unit) {
     LaunchedEffect(Unit) {
         if (userContext.packetBoxess.isEmpty()) {
             userContext.fetchPacketBoxes()
@@ -58,6 +59,9 @@ fun MapScreen(userContext: UserContext) {
             )
             .padding(horizontal = 20.dp)
     ) {
+        Button(onClick = onPlanRoute, modifier = Modifier.padding(top = 12.dp)) {
+            Text("Try out TSP")
+        }
         Text(
             text = "Locations of BookBox packet boxes:",
             style = MaterialTheme.typography.bodyMedium,

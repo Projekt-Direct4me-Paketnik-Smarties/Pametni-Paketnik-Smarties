@@ -38,7 +38,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.lanteam.bookbox.ViewModels.UserContext
+import com.lanteam.bookbox.tsp.RouteResultScreen
+import com.lanteam.bookbox.tsp.RouteSetupScreen
+import com.lanteam.bookbox.tsp.RouteViewModel
 import com.lanteam.bookbox.ui.screen.BorrowHistoryScreen
 import com.lanteam.bookbox.ui.screen.CreateBookScreen
 import com.lanteam.bookbox.ui.view.BookDetailScreen
@@ -68,7 +72,9 @@ enum class AppScreen {
     LogIn,
     CreateBook,
     ActionSelection,
-    LogInImage
+    LogInImage,
+    RouteSetup,
+    RouteResult
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -80,6 +86,7 @@ fun BookBoxApp() {
     val userContext = remember {UserContext(application = context.applicationContext as Application) }
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
+    val routeViewModel: RouteViewModel = viewModel()
 
     //this is for errors
     LaunchedEffect(userContext) {
@@ -104,6 +111,7 @@ fun BookBoxApp() {
             AppScreen.QrScanner , AppScreen.ActionSelection-> AppScreen.Map
             AppScreen.BookDetail -> AppScreen.List
             AppScreen.CreateBook -> AppScreen.MyBooks
+            AppScreen.RouteResult -> AppScreen.RouteSetup
             else -> AppScreen.Map
         }
     }
@@ -239,7 +247,9 @@ fun BookBoxApp() {
                 AppScreen.ActionSelection-> ActionSelectionView(
                     userContext
                 )
-                AppScreen.Map -> MapScreen(userContext)
+                AppScreen.Map -> MapScreen(userContext, onPlanRoute = { currentScreen = AppScreen.RouteSetup })
+                AppScreen.RouteSetup -> RouteSetupScreen(routeViewModel) { currentScreen = AppScreen.RouteResult }
+                AppScreen.RouteResult -> RouteResultScreen(routeViewModel)
                 AppScreen.List -> ListScreen(
                     userContext,
                     onBookSelected = { book ->
